@@ -128,7 +128,7 @@ androidx-lifecycle-runtime-compose = "2.11.1"
 # minCompileSdk=37.1 (not plain 37) — bumping would force android-compile-sdk
 # to "37.1" (and the exact SDK platform package) for a sample-only dependency.
 # Revisit alongside a deliberate compileSdk bump.
-androidx-compose-bom = "2026.09.00"
+androidx-compose-bom = "2026.11.01"
 
 # --- Testing ----------------------------------------------------------------
 turbine = "1.2.1"
