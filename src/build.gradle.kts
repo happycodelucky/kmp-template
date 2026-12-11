@@ -50,7 +50,6 @@ kotlin {
         }
 
         androidMain.dependencies {
-            implementation(libs.kotlinx.coroutines.android)
             // Hosts SrcInitializer, which captures the application Context at
             // process startup so the Android API needs no Context argument
             // (LESSONS D-006). Drop it, the initializer and the manifest entry

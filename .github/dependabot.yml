@@ -24,6 +24,9 @@ updates:
       # bumping one of them moves the ref for all. kotlinx.* is unaffected.
       - dependency-name: "org.jetbrains.kotlin:*"
       - dependency-name: "org.jetbrains.kotlin.*"
+      # Compose 1.13.x (BOM 2026.11.01+) declares minCompileMinorSdk=1 (API
+      # 37.1) for a sample-only dependency — see gradle/libs.versions.toml.
+      - dependency-name: "androidx.compose:compose-bom"
     groups:
       gradle:
         update-types: [minor, patch]

@@ -26,7 +26,7 @@
 # catalog's `jvm-target`. Not 25 yet: detekt 1.23.8's embedded Kotlin compiler
 # crashes on JDK 25 (detekt/detekt#8714, fixed only in the 2.x alphas).
 java     = "temurin-21"
-gradle   = "9.9.2"        # Matches gradle/wrapper/gradle-wrapper.properties.
+gradle   = "9.9.4"        # Matches gradle/wrapper/gradle-wrapper.properties.
 python   = "3.14"         # mkdocs toolchain (docs:* tasks).
 xcodegen = "latest"       # apps/ios + apps/macos project generation.
 gh       = "latest"       # release.yml uses gh.
@@ -139,10 +139,6 @@ description = "Regenerate the committed public API/ABI dump after an INTENTIONAL
 run = "./gradlew :src:updateKotlinAbi :src-testing:updateKotlinAbi"
 
 # --- build health ----------------------------------------------------------
-
-[tasks."dependencies:analyze"]
-description = "Dependency hygiene: unused deps, api-vs-implementation misuse, undeclared transitives (dependency-analysis)."
-run = "./gradlew buildHealth"
 
 [tasks."build:profile"]
 description = "Profile a real build — per-task timings, configuration time, dependency resolution (local HTML report)."
@@ -301,33 +297,6 @@ VERSION="{{option(name='version')}}"
 [ -n "$VERSION" ] && ARGS="$ARGS --version $VERSION"
 sh scripts/release.sh $ARGS
 '''
-
-# --- dependencies ----------------------------------------------------------
-# Dependabot (.github/dependabot.yml) opens weekly bump PRs for the catalog,
-# the Gradle wrapper, GitHub Actions and the docs toolchain; these are the
-# local equivalents for the catalog. It skips Kotlin (SKIE-bound) and mise.toml.
-
-[tasks."dependencies:outdated"]
-description = "List dependencies with newer STABLE versions (ben-manes gradle-versions-plugin)."
-# Stable-only (no alpha/beta/rc/snapshot) is enforced by the `stableVersion`
-# predicate in build.gradle.kts (CLAUDE.md §3) — wired into this task's
-# rejectVersionIf and into dependencies:update's versionSelector alike.
-# --no-parallel: dependencyUpdates resolves every configuration across all
-# projects, which Gradle forbids under org.gradle.parallel=true (set in
-# gradle.properties). The flag overrides it for this invocation only.
-run = "./gradlew dependencyUpdates --no-parallel"
-
-[tasks."dependencies:update"]
-description = "Rewrite gradle/libs.versions.toml to the latest STABLE versions, then review the diff (version-catalog-update)."
-# Stable-only is enforced by the `stableVersion` predicate in build.gradle.kts
-# (CLAUDE.md §3), passed to version-catalog-update's `versionSelector` — the same
-# predicate dependencies:outdated uses, so pre-releases never reach the catalog.
-# Not truly interactive: it rewrites the catalog; review with `git diff
-# gradle/libs.versions.toml` and accept or revert. A new Kotlin passes the
-# stable filter (2.4.20 is "stable"), but Kotlin is bound above by SKIE — a
-# MANUAL, SKIE-paired change — so the `kotlin` ref is VCU-pinned in the root
-# build script: this task never writes it.
-run = "./gradlew versionCatalogUpdate"
 
 # --- aggregates ------------------------------------------------------------
 
