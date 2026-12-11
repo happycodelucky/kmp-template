@@ -31,9 +31,9 @@
 # "If SKIE doesn't yet support a Kotlin version, we wait. Don't bump Kotlin
 # past SKIE's supported range." This is a paired bump — verify SKIE's changelog
 # states support for the target Kotlin before raising either pin.
-# Kotlin 2.5.0 is only at RC2 (stable planned December 2026) — held per
-# CLAUDE.md §3 (no EAP/RC/Beta on main). Pinned by the VCU `pin {}` in the root
-# build script so dependencies:update can't bump it.
+# Kotlin 2.5.0 went stable 2026-12-02, but SKIE 0.10.16's `versionSupport.kotlin`
+# still ends at 2.4.20(2.4.21); 2.5.0 support is open as touchlab/SKIE#215.
+# Pinned by the VCU `pin {}` in the root build script so dependencies:update can't bump it.
 # NOTE: KGP 2.4.20–2.4.21 is only *fully* supported up to Gradle 9.7.0 / AGP
 # 9.3.1 (https://kotlinlang.org/docs/gradle-configure-project.html); the Gradle
 # and AGP pins here run ahead of that (AGP 9.5 requires Gradle ≥ 9.6.0). Kotlin
@@ -51,9 +51,10 @@ agp = "9.5.3"
 skie = "0.10.16"
 # XCFramework → GitHub Release asset → SPM (CLAUDE.md §8).
 kmmbridge = "1.2.1"
-# Kotlin API doc generator; Dokka v2 task layout. 2.3.0 fixes CVE-2026-84939
-# (a critical path-traversal vulnerability) — see .claude/lessons/LESSONS.md.
-dokka = "2.3.0"
+# Kotlin API doc generator; Dokka v2 task layout. 2.3.0 fixed CVE-2026-84939;
+# 2.3.1 fixes CVE-2026-110879 (Jackson 2.22.4) and drops the deprecated
+# Configuration.isVisible call on Gradle 9+ (Kotlin/dokka#4601).
+dokka = "2.3.1"
 # vanniktech's gradle-maven-publish-plugin — publishes signed artifacts to the
 # Sonatype Central Portal (central.sonatype.com). Pins the JDK17 / Gradle 9 /
 # AGP 9 floor and supports com.android.kotlin.multiplatform.library publications.
@@ -111,7 +112,7 @@ kotlinx-atomicfu = "0.33.0"
 # --- Logging ----------------------------------------------------------------
 # Kermit — multiplatform logging, an `implementation` dependency of the library
 # module that logs (CLAUDE.md §5). Not injected by the convention plugin.
-kermit = "2.2.0"
+kermit = "2.2.1"
 
 # --- Android startup --------------------------------------------------------
 # androidx.startup — hosts the library's Initializer, which captures the
@@ -123,11 +124,11 @@ androidx-activity-compose = "1.13.0"
 # 2.11.1 is a pure bug fix (currentStateFlow now returns the same instance);
 # still declares minCompileSdk=37 in its aar-metadata, so no SDK-floor change.
 androidx-lifecycle-runtime-compose = "2.11.1"
-# HELD at 2026.09.00 (maps to Compose 1.12.1 / material3 1.4.0). 2026.11.01
-# maps to Compose 1.13.0, whose ui/foundation AARs declare
-# minCompileSdk=37.1 (not plain 37) — bumping would force android-compile-sdk
-# to "37.1" (and the exact SDK platform package) for a sample-only dependency.
-# Revisit alongside a deliberate compileSdk bump.
+# HELD at 2026.09.00 (maps to Compose 1.12.1 / material3 1.4.0). 2026.11.01+
+# (including 2026.12.00 / Compose 1.13.1) map to Compose 1.13.x, whose
+# ui/foundation AARs declare minCompileSdk=37 minCompileMinorSdk=1 (37.1, not
+# plain 37) — bumping would force android-compile-sdk to 37.1 for a sample-only
+# dependency. Revisit alongside a deliberate compileSdk bump.
 androidx-compose-bom = "2026.09.00"
 
 # --- Testing ----------------------------------------------------------------
@@ -138,10 +139,14 @@ turbine = "1.2.1"
 kotest = "6.2.7"
 
 # --- Lint ------------------------------------------------------------------
-# The ktlint tool itself (com.pinterest.ktlint:ktlint-cli), run by the plugin below.
-ktlint-cli = "1.8.0"
-# The org.jlleitschuh.gradle.ktlint Gradle plugin.
-ktlint-gradle = "14.2.0"
+# The ktlint tool itself (io.github.ktlint.core:ktlint-cli in 2.x; moved from
+# com.pinterest.ktlint in 2.0.0), run by the plugin below. 2.0.0 embeds the
+# Kotlin 2.4.0 Analysis API and requires Java 17+.
+ktlint-cli = "2.0.0"
+# The org.jlleitschuh.gradle.ktlint Gradle plugin. 15.0.0 added ktlint 2.0.0
+# support (requires Gradle 8.5+, Java 17+); 15.0.1 fixes Guava variant selection
+# in projects without the Java plugin.
+ktlint-gradle = "15.0.1"
 # detekt 1.23.8 is the latest stable; the 2.x line is alpha-only and CLAUDE.md
 # §3 bans pre-stable on main.
 detekt = "1.23.8"
