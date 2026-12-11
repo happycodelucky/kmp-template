@@ -42,7 +42,7 @@
 # full check, not by the compatibility table.
 kotlin = "2.4.21"
 # com.android.kotlin.multiplatform.library variant. AGP 9.5 requires Gradle
-# ≥ 9.6.0 (satisfied by the 9.9.2 wrapper) and supports up to API 37.
+# ≥ 9.6.0 (satisfied by the 9.9.4 wrapper) and supports up to API 37.
 # NOTE: dependency-analysis 3.20.4 still caps AGP_MAX at 9.3.1 and prints
 # "proceed at your own risk" on anything newer — its AGP_MAX simply lags the
 # AGP release train. Advisory only; the warning clears when DAGP raises AGP_MAX.
@@ -135,7 +135,7 @@ androidx-compose-bom = "2026.09.00"
 turbine = "1.2.1"
 # Kotest — assertions + property engine only; runner is kotlin.test (CLAUDE.md §10).
 # 6.2.7 restores compatibility with Gradle 9.9.x — load-bearing for this repo's
-# Gradle 9.9.2 wrapper.
+# Gradle 9.9.4 wrapper.
 kotest = "6.2.7"
 
 # --- Lint ------------------------------------------------------------------
