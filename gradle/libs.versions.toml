@@ -26,6 +26,7 @@
 # states support for the target Kotlin before raising either pin.
 # Kotlin 2.5.0 went stable 2026-12-02, but SKIE 0.10.16's `versionSupport.kotlin`
 # still ends at 2.4.20(2.4.21); 2.5.0 support is open as touchlab/SKIE#215.
+# Ignored in .github/dependabot.yml so automation can't bump it past SKIE.
 # NOTE: KGP 2.4.20–2.4.21 is only *fully* supported up to Gradle 9.7.0 / AGP
 # 9.3.1 (https://kotlinlang.org/docs/gradle-configure-project.html); the Gradle
 # and AGP pins here run ahead of that (AGP 9.5 requires Gradle ≥ 9.6.0). Kotlin
@@ -95,7 +96,8 @@ androidx-lifecycle-runtime-compose = "2.11.1"
 # (including 2026.12.00 / Compose 1.13.1) map to Compose 1.13.x, whose
 # ui/foundation AARs declare minCompileSdk=37 minCompileMinorSdk=1 (37.1, not
 # plain 37) — bumping would force android-compile-sdk to 37.1 for a sample-only
-# dependency. Revisit alongside a deliberate compileSdk bump.
+# dependency. Ignored in .github/dependabot.yml; revisit alongside a deliberate
+# compileSdk bump.
 androidx-compose-bom = "2026.09.00"
 
 # --- Testing ----------------------------------------------------------------

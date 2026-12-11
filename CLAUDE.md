@@ -207,6 +207,7 @@ and detekt failures.
 3. Adding a dependency? First hunt for an existing multiplatform one (§5:
    official Kotlin/JetBrains → Google official KMP → terrakok/kmp-awesome).
    Then web-search the latest stable; add to the catalog only.
+   Dependabot opens weekly bump PRs (never Kotlin — it's SKIE-bound, §3).
 4. Platform-specific? Keep the `expect`/`actual` seam tiny; push logic to common.
 5. Public API crossing to Swift? Apply §7 at design time.
 6. Changed the public API on purpose? `mise run api:dump` and commit the `api/`
