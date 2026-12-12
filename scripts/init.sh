@@ -177,11 +177,9 @@ find apps -type d -path '*/com/happycodelucky/src' 2>/dev/null | while IFS= read
     rmdir "$java_root/com" 2>/dev/null || true
 done
 
-# Kotlin files named after the module (SrcInitializer.kt, SrcInitializerTest.kt
-# -> <Pascal>Initializer.kt, <Pascal>InitializerTest.kt), like reachable's/
-# ssdp-kmp's. ktlint and detekt require a file to match its single top-level
-# class, and step 5 renames the classes, so every Src*.kt in either module must
-# follow — including test source sets.
+# Kotlin files named after the module (`Src*.kt` -> `<Pascal>*.kt`). ktlint
+# and detekt require a file to match its single top-level class, so any Src*.kt
+# in either module must follow — including test source sets.
 find "$NAME" "$NAME-testing" -type f -name 'Src*.kt' 2>/dev/null | while IFS= read -r f; do
     base=$(basename "$f")
     mv "$f" "$(dirname "$f")/${PASCAL}${base#Src}"
@@ -235,7 +233,6 @@ replace_in_file() {
         -e "s/:src/:$NAME/g" \
         -e "s/build@@SRCTASK@@/build:src/g" \
         -e "s/assembleSrcKitXCFramework/assemble${FRAMEWORK}XCFramework/g" \
-        -e "s/SrcInitializer/${PASCAL}Initializer/g" \
         -e "s#src-testing/build#$NAME-testing/build#g" \
         -e "s#src-testing/api#$NAME-testing/api#g" \
         -e "s#src/build#$NAME/build#g" \

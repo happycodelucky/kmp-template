@@ -180,9 +180,11 @@ Fill in as your library's platform needs become concrete. Common gotchas:
   the *host app's* Info.plist. The library can't set these.
 - **Android:** networking may need a `WifiManager.MulticastLock` and permissions;
   the library manifest contributes permissions to consumers via Manifest Merger.
-  Need a `Context`? Read `androidApplicationContext` (`internal/AppContext.kt`),
-  captured at startup by the androidx.startup `SrcInitializer` — don't add a
-  `Context` parameter to the public API (LESSONS D-006).
+  Need a `Context`? Read `AppContext.context` / `AppContext.application` from
+  `com.happycodelucky.appcontext:appcontext` for singletons and zero-arg
+  factories, and keep explicit `Context` overloads on non-singleton objects so
+  callers can supply a custom `Context`. Do not register a per-library
+  `androidx.startup` initializer.
 - **macOS:** a sandboxed app needs `network.client` (outbound) and/or
   `network.server` (bind/listen) entitlements; they apply only to a *signed* app.
 - **JVM:** the architecture-neutral target; serves desktop/server.

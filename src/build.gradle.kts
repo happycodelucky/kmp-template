@@ -50,11 +50,10 @@ kotlin {
         }
 
         androidMain.dependencies {
-            // Hosts SrcInitializer, which captures the application Context at
-            // process startup so the Android API needs no Context argument
-            // (LESSONS D-006). Drop it, the initializer and the manifest entry
-            // if your library never needs a Context.
-            implementation(libs.androidx.startup.runtime)
+            // Shared Android application Context holder (`AppContext.context` /
+            // `AppContext.application`) backed by one process-wide startup
+            // initializer. Drop if your library never needs a Context.
+            implementation(libs.appcontext)
         }
 
         // androidHostTest is created by the convention plugin's
@@ -64,6 +63,7 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.turbine)
+            implementation(libs.appcontext.testing)
             implementation(project(":src-testing"))
         }
 

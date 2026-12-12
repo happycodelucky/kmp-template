@@ -4,21 +4,22 @@ title: Android
 
 # Android
 
-The library registers `SrcInitializer` with
-[androidx.startup](https://developer.android.com/topic/libraries/app-startup),
-which captures the application `Context` as your app starts — so nothing in the
-API asks you for one. It runs automatically through androidx.startup's
-`InitializationProvider`, shared with any other library that uses it.
+Android application `Context` capture is provided by
+[`com.happycodelucky.appcontext:appcontext`](https://github.com/happycodelucky/appcontext-kmp),
+which registers a single shared `AppContextInitializer` with
+[androidx.startup](https://developer.android.com/topic/libraries/app-startup).
+Singletons and zero-argument factories read `AppContext.context` (or
+`AppContext.application`) automatically, while non-singleton objects can also
+expose explicit `Context` factories when callers want to supply a specific
+`Context`.
 
-If your app disables `InitializationProvider`, initialize the library yourself
-before using it:
+If your app disables `InitializationProvider`, initialize `AppContext` once in
+`Application.onCreate()` before using any library that reads it:
 
 ```kotlin
-import androidx.startup.AppInitializer
-import com.happycodelucky.src.SrcInitializer
+import com.happycodelucky.appcontext.AppContext
 
-AppInitializer.getInstance(context)
-    .initializeComponent(SrcInitializer::class.java)
+AppContext.install(applicationContext)
 ```
 
 TODO: document anything Android consumers need beyond the dependency.
