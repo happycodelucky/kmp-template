@@ -275,6 +275,29 @@ description = "publish:local, then verify every published jar and AAR carries ll
 depends = ["publish:local"]
 run = 'sh scripts/check-llms.sh "$(python3 scripts/changeset.py snapshot)"'
 
+[tasks."publish:setup"]
+description = "One-time GitHub publishing setup: create continuous-deployment environment, labels, PR permission, and upload Maven Central + GPG secrets from macOS Keychain."
+# Raw: may prompt securely for a passphrase or Keychain access if not cached.
+raw = true
+usage = '''
+flag "--dryrun" help="Show what would be created/uploaded without modifying GitHub."
+flag "--force" help="Overwrite secrets that already exist in the environment."
+flag "--repo <owner/repo>" help="Target GitHub repo (default: current repo)."
+flag "--maven-keychain <name>" help="macOS Keychain item holding Maven Central username + password (default: tries maven_central.com then 'Maven Central')."
+flag "--gpg-key <key-id>" help="GPG secret key ID to export (default: auto-detected when 1 key exists)."
+flag "--gpg-keychain <name>" help="macOS Keychain service holding the GPG passphrase (default: pinentry-mac GnuPG entry)."
+'''
+run = '''
+set --
+[ "{{flag(name='dryrun')}}" = "true" ] && set -- "$@" --dryrun
+[ "{{flag(name='force')}}" = "true" ] && set -- "$@" --force
+[ -n "{{option(name='repo')}}" ] && set -- "$@" --repo "{{option(name='repo')}}"
+[ -n "{{option(name='maven-keychain')}}" ] && set -- "$@" --maven-keychain "{{option(name='maven-keychain')}}"
+[ -n "{{option(name='gpg-key')}}" ] && set -- "$@" --gpg-key "{{option(name='gpg-key')}}"
+[ -n "{{option(name='gpg-keychain')}}" ] && set -- "$@" --gpg-keychain "{{option(name='gpg-keychain')}}"
+sh scripts/setup-publishing.sh "$@"
+'''
+
 [tasks."publish:maven"]
 description = "Release by hand: gradle.properties' version, or --version X.Y.Z-rc.1 for a pre-release; --dryrun stages only. See scripts/release.sh."
 # The canonical path is CI: merging the release PR runs

@@ -140,7 +140,16 @@ Your GPG public key must be published to a keyserver Central checks (e.g. `gpg -
 
 ### CI
 
-Set four secrets on the **`continuous-deployment` GitHub environment** (repo Settings → Environments → `continuous-deployment` → Secrets — *not* repository-scoped secrets; `release.yml` binds to that environment):
+Set four secrets on the **`continuous-deployment` GitHub environment** (repo Settings → Environments → `continuous-deployment` → Secrets — *not* repository-scoped secrets; `release.yml` binds to that environment).
+
+The fastest way to bootstrap a new repository is the idempotent `mise` task, which creates the `continuous-deployment` environment (if missing), enables Actions PR creation, ensures the `no-changeset` and `dependencies` labels, and streams the Maven Central token (from macOS Keychain entry `maven_central.com` / `Maven Central`) and GPG key/passphrase straight into `gh secret set`:
+
+```bash
+mise run publish:setup --dryrun   # preview what will be created/set
+mise run publish:setup            # apply (skips already-set secrets; pass --force to rotate)
+```
+
+Or configure the four secrets by hand:
 
 | GitHub secret | Maps to property |
 |---|---|
