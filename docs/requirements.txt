@@ -10,5 +10,5 @@ mkdocs-macros-plugin==1.5.0
 # parsing in pymdownx.snippets (used here). Arithmatex's default-mode change and
 # MagicLink's GFM autolink-rule change don't apply — neither extension is
 # enabled in mkdocs.yml.
-pymdown-extensions==13.1.2
+pymdown-extensions==14.0
 mkdocs-llmstxt==0.5.1
