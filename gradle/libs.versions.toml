@@ -38,7 +38,7 @@ kotlin = "2.4.21"
 # ≥ 9.6.0 (satisfied by the 9.9.4 wrapper) and supports up to API 37.
 agp = "9.5.3"
 # 0.10.15 added Kotlin 2.4.20 support, 0.10.16 added 2.4.21 (changelog 2026-11-10).
-skie = "0.10.16"
+skie = "0.10.17"
 # XCFramework → GitHub Release asset → SPM (CLAUDE.md §8).
 kmmbridge = "1.2.1"
 # Kotlin API doc generator; Dokka v2 task layout. 2.3.0 fixed CVE-2026-84939;
@@ -106,7 +106,7 @@ turbine = "1.2.1"
 # Kotest — assertions + property engine only; runner is kotlin.test (CLAUDE.md §10).
 # 6.2.7 restores compatibility with Gradle 9.9.x — load-bearing for this repo's
 # Gradle 9.9.4 wrapper.
-kotest = "6.2.7"
+kotest = "6.3.0"
 
 # --- Lint ------------------------------------------------------------------
 # The ktlint tool itself (io.github.ktlint.core:ktlint-cli in 2.x; moved from
